@@ -1,7 +1,10 @@
 const http = require("http");
 
 const app = require("./app");
-const { seedDefaultLaunch } = require("./models/launches.model");
+const {
+  seedDefaultLaunch,
+  loadLaunchesData,
+} = require("./models/launches.model");
 
 const { mongoConnect } = require("./services/mongo");
 
@@ -15,6 +18,7 @@ async function startServer() {
   await mongoConnect();
   await loadPlanetsData();
   await seedDefaultLaunch();
+  await loadLaunchesData();
 
   server.listen(PORT, () => {
     console.log(`Server started on port ${PORT}...`);
