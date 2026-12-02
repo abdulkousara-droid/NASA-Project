@@ -5,20 +5,6 @@ const planets = require("./planets.mongo");
 
 const DEFAULT_FLIGHT_NUMBER = 100;
 
-const launch = {
-  flightNumber: 100,
-  mission: "Kepler Exploration X",
-  rocket: "Explorer IS1",
-  launchDate: new Date("December 27, 2030"),
-  target: "Kepler-442 b",
-  customers: ["ZTM", "NASA"],
-  upcoming: true,
-};
-
-async function seedDefaultLaunch() {
-  await saveLaunch(launch);
-}
-
 const LAUNCH_API_URL = "https://ll.thespacedevs.com/2.3.0/launches/";
 const PAGE_SIZE = 100;
 const MAX_PAGES = 3; // free tier is rate limited (~15 requests/hour)
@@ -101,6 +87,7 @@ async function getAllLaunches(skip, limit) {
         __v: 0,
       },
     )
+    .sort({ flightNumber: 1 })
     .skip(skip)
     .limit(limit);
 }
@@ -157,5 +144,4 @@ module.exports = {
   getAllLaunches,
   scheduleNewLaunch,
   abortLaunchById,
-  seedDefaultLaunch,
 };
