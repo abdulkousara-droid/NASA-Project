@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 const MONGO_URL = process.env.MONGO_URL;
 
