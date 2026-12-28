@@ -28,7 +28,7 @@
     "pm2": "^7.0.4"
   },
   "devDependencies": {
-    "jest": "^25.1.0",
+    "jest": "^30.5.2",
     "supertest": "^7.2.2"
   }
 }
