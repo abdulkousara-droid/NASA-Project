@@ -1,6 +1,6 @@
 const http = require("http");
 
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 const app = require("./app");
 const { loadLaunchesData } = require("./models/launches.model");

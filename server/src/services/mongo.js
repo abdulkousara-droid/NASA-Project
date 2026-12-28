@@ -12,8 +12,10 @@ mongoose.connection.on("error", (err) => {
   console.error(err);
 });
 
-async function mongoConnect() {
-  await mongoose.connect(MONGO_URL);
+sync function mongoConnect() {
+  await mongoose.connect(MONGO_URL, {
+    runtimeAdapters: { os: require("os") },
+  });
 }
 
 async function mongoDisconnect() {
