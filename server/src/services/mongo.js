@@ -12,7 +12,7 @@ mongoose.connection.on("error", (err) => {
   console.error(err);
 });
 
-sync function mongoConnect() {
+async function mongoConnect() {
   await mongoose.connect(MONGO_URL, {
     runtimeAdapters: { os: require("os") },
   });
